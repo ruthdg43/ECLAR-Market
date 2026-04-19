@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECLAR Market | Outdoor Living Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <div class="container nav-flex">
+            <div class="logo"><a href="#" id="back-to-home">ECLAR MARKET</a></div>
+            <div class="nav-icons">
+                <a href="#" id="home-icon" title="Home"><i class="fas fa-home"></i></a>
+                <a href="tel:7035550123" title="Call Us"><i class="fas fa-phone"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-section" id="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">ECLAR MARKET</h1>
+            <h2 class="hero-subtitle">PREMIUM OUTDOOR LIVING & CUSTOM DECK ARCHITECTURE</h2>
+            <p class="hero-scroll">SCROLL TO EXPLORE PORTFOLIO</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- PORTFOLIO VIEW -->
+        <div id="portfolio-view">
+            <section class="portfolio-intro">
+                <div class="filter-bar">
+                    <span class="filter-link active" data-filter="decks">Decks</span>
+                    <span class="filter-link" data-filter="patios">Patios</span>
+                    <span class="filter-link" data-filter="porches">Porches</span>
+                    <span class="filter-link" data-filter="pergolas">Pergolas</span>
+                    <span class="filter-link" data-filter="custom">Custom</span>
+                    <span class="filter-link" data-filter="about">About</span>
+                </div>
+                <!-- Sub Navigation -->
+                <div class="sub-nav-bar" id="sub-nav-decks"
+                    style="display: none; margin-top: 15px; justify-content: center; gap: 15px;">
+                    <span class="sub-link active" data-parent="decks" data-sub="trex">Trex / Composite</span>
+                    <span class="sub-link" data-parent="decks" data-sub="wood">Wood</span>
+                </div>
+                <div class="sub-nav-bar" id="sub-nav-patios"
+                    style="display: none; margin-top: 15px; justify-content: center; gap: 15px;">
+                    <span class="sub-link active" data-parent="patios" data-sub="flagstone">Flagstone</span>
+                    <span class="sub-link" data-parent="patios" data-sub="pavers">Pavers</span>
+                    <span class="sub-link" data-parent="patios" data-sub="concrete">Concrete</span>
+                </div>
+            </section>
+
+            <!-- Homepage "All" View - Representing sheer scale -->
+            <div class="uniform-grid" id="main-grid">
+                <!-- Populated by JS for exactly 20 mixed placeholders -->
+            </div>
+        </div>
+
+        <!-- PROJECT DETAIL VIEW -->
+        <div id="project-view" style="display: none;">
+            <a href="#" id="back-to-portfolio"
+                style="display: inline-block; margin-bottom: 20px; color: var(--accent); font-weight: 800; text-decoration: none; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.1em;"><i
+                    class="fas fa-chevron-left"></i> Back to Portfolio</a>
+
+            <section class="seo-section" style="margin-bottom: 30px; text-align: center;">
+                <h1 id="project-header">Project Installation</h1>
+                <p id="project-description"
+                    style="max-width: 800px; margin: 10px auto 0; line-height: 1.6; color: #555;">
+                    <!-- Dynamic Description -->
+                </p>
+                <div id="project-meta"
+                    style="margin-top: 10px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent); font-weight: 800;">
+                    <!-- Material | Location -->
+                </div>
+            </section>
+
+            <!-- EXACTLY 6 IMAGE GALLERY -->
+            <div class="gallery">
+                <div class="gallery-item"><img src="https://via.placeholder.com/1000x1000?text=View+1"
+                        alt="Project Angle 1"></div>
+                <div class="gallery-item"><img src="https://via.placeholder.com/1000x1000?text=View+2"
+                        alt="Project Angle 2"></div>
+                <div class="gallery-item"><img src="https://via.placeholder.com/1000x1000?text=View+3"
+                        alt="Project Angle 3"></div>
+                <div class="gallery-item"><img src="https://via.placeholder.com/1000x1000?text=View+4"
+                        alt="Project Angle 4"></div>
+                <div class="gallery-item"><img src="https://via.placeholder.com/1000x1000?text=View+5"
+                        alt="Project Angle 5"></div>
+                <div class="gallery-item"><img src="https://via.placeholder.com/1000x1000?text=View+6"
+                        alt="Project Angle 6"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Full Screen Image Modal -->
+    <div id="lightbox" class="lightbox">
+        <span class="close">&times;</span>
+        <img id="lightbox-img" src="">
+    </div>
+
+    <script>
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightbox-img");
+
+        document.querySelectorAll(".gallery img").forEach(img => {
+            img.addEventListener("click", () => {
+                lightbox.style.display = "flex";
+                lightboxImg.src = img.src;
+            });
+        });
+
+        lightbox.addEventListener("click", () => {
+            lightbox.style.display = "none";
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                lightbox.style.display = "none";
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>
